@@ -1,103 +1,293 @@
-import Image from "next/image";
+"use client"
+import Link from "next/link"
+import { useState, useEffect } from "react"
 
-export default function Home() {
+const renderingMethods = [
+  {
+    id: 'csr',
+    title: 'Client-Side Rendering',
+    description: 'Data is fetched and rendered in the browser after the initial page load',
+    icon: '🖥️',
+    path: '/csr',
+    color: 'from-blue-500 to-cyan-500',
+    features: ['Dynamic content', 'Interactive UIs', 'SEO challenges', 'Slower initial load']
+  },
+  {
+    id: 'ssr',
+    title: 'Server-Side Rendering',
+    description: 'Pages are rendered on the server for each request',
+    icon: '⚡',
+    path: '/ssr',
+    color: 'from-green-500 to-emerald-500',
+    features: ['SEO friendly', 'Fast initial load', 'Server overhead', 'Fresh data']
+  },
+  {
+    id: 'ssg',
+    title: 'Static Site Generation',
+    description: 'Pages are pre-rendered at build time',
+    icon: '🚀',
+    path: '/ssg',
+    color: 'from-purple-500 to-violet-500',
+    features: ['Lightning fast', 'CDN friendly', 'Build time data', 'Great for blogs']
+  },
+  {
+    id: 'isr',
+    title: 'Incremental Static Regeneration',
+    description: 'Combines static generation with on-demand updates',
+    icon: '🔄',
+    path: '/isr',
+    color: 'from-orange-500 to-red-500',
+    features: ['Best of both worlds', 'Automatic updates', 'Scalable', 'Background regeneration']
+  }
+]
+
+const apiEndpoints = [
+  {
+    title: 'Products API',
+    description: 'Explore product catalog with filtering and search capabilities',
+    path: '/products',
+    icon: '📦',
+    color: 'from-pink-500 to-rose-500',
+    badge: 'CSR'
+  },
+  {
+    title: 'Shopping Carts',
+    description: 'Manage shopping cart data and user interactions',
+    path: '/carts',
+    icon: '🛒',
+    color: 'from-indigo-500 to-blue-500',
+    badge: 'CSR'
+  },
+  {
+    title: 'User Management',
+    description: 'Handle user profiles and authentication flows',
+    path: '/users',
+    icon: '👥',
+    color: 'from-teal-500 to-cyan-500',
+    badge: 'CSR'
+  }
+]
+
+function FeatureCard({ method, index }) {
+  const [isHovered, setIsHovered] = useState(false)
+  
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <Link href={method.path}>
+      <div 
+        className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${method.color} p-6 text-white transform transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        style={{
+          animationDelay: `${index * 150}ms`
+        }}
+      >
+        <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+        
+        <div className="relative z-10">
+          <div className="flex items-start justify-between mb-4">
+            <div className="text-4xl mb-2">{method.icon}</div>
+            <div className="text-white/80 text-sm font-medium">
+              {method.id.toUpperCase()}
+            </div>
+          </div>
+          
+          <h3 className="text-xl font-bold mb-2 group-hover:text-white transition-colors">
+            {method.title}
+          </h3>
+          
+          <p className="text-white/90 text-sm mb-4 line-clamp-2">
+            {method.description}
+          </p>
+          
+          <div className="space-y-2">
+            {method.features.map((feature, idx) => (
+              <div 
+                key={idx}
+                className={`flex items-center text-xs text-white/80 transform transition-all duration-300 ${
+                  isHovered ? 'translate-x-2' : ''
+                }`}
+                style={{ transitionDelay: `${idx * 50}ms` }}
+              >
+                <div className="w-1.5 h-1.5 bg-white/60 rounded-full mr-2"></div>
+                {feature}
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        
+        <div className="absolute bottom-0 right-0 w-32 h-32 bg-white/10 rounded-full transform translate-x-16 translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+      </div>
+    </Link>
+  )
+}
+
+function APICard({ endpoint, index }) {
+  return (
+    <Link href={endpoint.path}>
+      <div 
+        className={`group relative overflow-hidden rounded-xl bg-gradient-to-br ${endpoint.color} p-5 text-white transform transition-all duration-300 hover:scale-105 hover:shadow-xl cursor-pointer`}
+        style={{
+          animationDelay: `${index * 100}ms`
+        }}
+      >
+        <div className="absolute top-3 right-3">
+          <span className="bg-white/20 text-xs px-2 py-1 rounded-full font-medium">
+            {endpoint.badge}
+          </span>
+        </div>
+        
+        <div className="text-3xl mb-3">{endpoint.icon}</div>
+        
+        <h4 className="font-bold text-lg mb-2">{endpoint.title}</h4>
+        
+        <p className="text-white/90 text-sm">
+          {endpoint.description}
+        </p>
+        
+        <div className="absolute bottom-0 right-0 w-20 h-20 bg-white/10 rounded-full transform translate-x-10 translate-y-10 group-hover:scale-150 transition-transform duration-500"></div>
+      </div>
+    </Link>
+  )
+}
+
+export default function HomePage() {
+  const [mounted, setMounted] = useState(false)
+  
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+  
+  if (!mounted) {
+    return <div className="min-h-screen bg-gray-50"></div>
+  }
+  
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
+        <div className="relative max-w-7xl mx-auto px-6 py-16">
+          <div className="text-center">
+            <div className="inline-block animate-bounce">
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
+                🚀 Next.js Learning Platform
+              </div>
+            </div>
+            
+            <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 bg-clip-text text-transparent mb-6 animate-fade-in">
+              Master Next.js Rendering
+            </h1>
+            
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8 animate-fade-in-delay">
+              Explore different rendering strategies and API integration patterns. 
+              Learn the fundamentals of modern web development with hands-on examples.
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-4 animate-fade-in-delay-2">
+              <div className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-gray-700 shadow-sm">
+                ⚡ Server-Side Rendering
+              </div>
+              <div className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-gray-700 shadow-sm">
+                🚀 Static Generation
+              </div>
+              <div className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-gray-700 shadow-sm">
+                🔄 Incremental Regeneration
+              </div>
+              <div className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full text-sm text-gray-700 shadow-sm">
+                🖥️ Client-Side Rendering
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-6 pb-16">
+        {/* Rendering Methods Section */}
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Rendering Strategies
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Discover the power of different rendering approaches and when to use each one
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {renderingMethods.map((method, index) => (
+              <FeatureCard key={method.id} method={method} index={index} />
+            ))}
+          </div>
+        </section>
+        
+        {/* API Endpoints Section */}
+        <section>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              API Integration Examples
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Practice with real API endpoints and learn data fetching patterns
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {apiEndpoints.map((endpoint, index) => (
+              <APICard key={endpoint.path} endpoint={endpoint} index={index} />
+            ))}
+          </div>
+        </section>
+        
+        {/* Stats Section */}
+        <section className="mt-16">
+          <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <div className="text-3xl font-bold text-blue-600 mb-2">4</div>
+                <div className="text-gray-600">Rendering Methods</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-green-600 mb-2">3</div>
+                <div className="text-gray-600">API Endpoints</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-purple-600 mb-2">100%</div>
+                <div className="text-gray-600">Hands-on Learning</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-orange-600 mb-2">∞</div>
+                <div className="text-gray-600">Possibilities</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <style jsx>{`
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+          animation: fade-in 0.8s ease-out;
+        }
+        
+        .animate-fade-in-delay {
+          animation: fade-in 0.8s ease-out 0.2s both;
+        }
+        
+        .animate-fade-in-delay-2 {
+          animation: fade-in 0.8s ease-out 0.4s both;
+        }
+        
+        .line-clamp-2 {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+      `}</style>
     </div>
-  );
+  )
 }
